@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Exam Guider AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#667085;--pr:#2f5bea;--ac:#e8eefe;--bd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1b1e28;--tx:#eef0f6;--mu:#98a0b3;--pr:#7b9bff;--ac:#25304f;--bd:#2b3040}}
+:root[data-theme="dark"]{--bg:#12141b;--card:#1b1e28;--tx:#eef0f6;--mu:#98a0b3;--pr:#7b9bff;--ac:#25304f;--bd:#2b3040}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+header{padding:18px 16px 8px}h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--mu);font-size:13px}
+main{padding:8px 16px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:20px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:10px 0;font-size:12px;cursor:pointer}
+nav button.on{color:var(--pr);font-weight:600}nav span{display:block;font-size:18px}
+h3{margin:0 0 6px;font-size:16px}.mu{color:var(--mu);font-size:13px}
+.bar{height:8px;background:var(--ac);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--pr)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+select,input[type=range]{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;cursor:pointer;width:100%;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px;cursor:pointer}
+.ok{background:#d6f5df!important;color:#0b4d1f!important;border-color:#5cc27a!important}.bad{background:#fbdada!important;color:#7a1010!important;border-color:#e57b7b!important}
+li{margin:4px 0}.msg{padding:9px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;max-width:92%}.msg.u{background:var(--pr);color:#fff;margin-left:auto}.msg.a{background:var(--ac)}.card{box-shadow:0 2px 12px rgba(20,30,60,.07);border-radius:16px}nav button{font-size:11px}.hero{background:linear-gradient(135deg,#1c2541,#3a2a6b 60%,#b8892b);color:#fff;border-radius:20px;padding:20px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.2)}.hero h2{margin:4px 0;font-size:24px}.mu2{color:#e9e2ff;opacity:.85;font-size:13px}.cd{margin-top:12px;display:inline-block;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:12px}.cd b{font-size:22px;color:#ffd978}.gb{margin-top:12px;background:#ffd978;color:#2a2105;border:0;border-radius:12px;padding:9px 14px;font-weight:600;cursor:pointer}.stats{display:flex;gap:8px;margin:10px 0}.stats div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--mu)}.stats b{display:block;font-size:20px;color:var(--tx)}.gold{background:linear-gradient(135deg,#fff7e0,#ffe9a8);color:#3b2c05;border:1px solid #e8c766}.num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffd978,#c99a2e);color:#3b2c05;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}.tp{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ffd978,#c99a2e);color:#3b2c05;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:auto}input.t{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px}textarea{width:100%;margin-top:10px;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:15px system-ui,sans-serif}ul{padding-left:18px;margin:6px 0}
+</style></head><body>
+<header><h1>🎯 Exam Guider AI</h1><p>Railway • SSC • State PSC — pick, plan, practice</p></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var EX={
+ntpc:{n:"RRB NTPC",stage:"CBT-1 → CBT-2 → Skill/Typing test → Document verification",pat:"CBT-1: 100 Q, 90 min · CBT-2: 120 Q, 90 min · Negative marking ⅓",sub:[["General Awareness",40],["Mathematics",30],["Reasoning",30]],
+ topics:{"General Awareness":["Current affairs (12 months)","History & Polity","Geography","Basic Science","Static GK (awards, books, sports)"],"Mathematics":["Number system & Simplification","Percentage, Profit-Loss, SI/CI","Ratio, Time-Work, Speed","Geometry & Mensuration","Data Interpretation"],"Reasoning":["Analogy & Series","Coding-Decoding","Blood relations, Direction","Syllabogism & Venn","Puzzles & Seating"]},
+ tips:["Aim 80+ in CBT-1 attempts with ~90% accuracy","Daily 30 current-affairs MCQs","Solve previous 5 years' shifts papers","Practice typing early if your post needs it"]},
+ssc:{n:"SSC CGL / CHSL",stage:"Tier-1 → Tier-2 → Skill/Typing/DV (varies by post)",pat:"Tier-1: 100 Q, 60 min, 4 sections × 25 · Negative marking 0.5",sub:[["Quantitative Aptitude",25],["Reasoning",25],["English",25],["General Awareness",25]],
+ topics:{"Quantitative Aptitude":["Arithmetic (Percentage, Profit, Time-Work)","Algebra & Trigonometry","Geometry","Mensuration","Data Interpretation"],"Reasoning":["Verbal & Non-verbal reasoning","Series, Analogy, Odd-one-out","Matrix & Puzzles","Mirror/Paper folding"],"English":["Reading comprehension","Error spotting & Fill blanks","Vocabulary: Synonyms, Idioms","Cloze test, Para-jumbles"],"General Awareness":["Static GK + Current affairs","History, Polity, Geography","Science & Economy"]},
+ tips:["Quant & Reasoning decide your rank: practice speed","Read daily editorial for English","Take sectional timed tests (15 min/section)","Revise formulas every weekend"]},
+psc:{n:"State PSC",stage:"Prelims → Mains → Interview (pattern differs by state — check official notification)",pat:"Prelims: GS + CSAT (qualifying in many states) · Mains: descriptive papers · Interview/Personality test",sub:[["History & Culture",20],["Polity & Governance",20],["Geography & Environment",15],["Economy",15],["Science & Tech",10],["State Special & Current Affairs",20]],
+ topics:{"History & Culture":["Ancient/Medieval/Modern India","Freedom movement","Art & Culture of your state"],"Polity & Governance":["Constitution & Amendments","Parliament, Judiciary","Panchayati Raj & Local bodies"],"Geography & Environment":["Indian physical & economic geography","State geography & rivers","Ecology & climate change"],"Economy":["Budget & Economic Survey","Banking, Inflation","State schemes"],"Science & Tech":["General science","Space, IT, Biotech"],"State Special & Current Affairs":["State history, culture, schemes","Yearly current affairs","Answer writing practice"]},
+ tips:["Download the state's official syllabus first","Start answer writing 3 months before Mains","Make short notes + 3 revisions","Newspaper (Hindu/Indian Express/local) daily"]}};
+var Q=[
+["ntpc","A train 150 m long crosses a pole in 10 seconds. Its speed in km/h is?","45","54","60","72",1],
+["ntpc","If 20% of a number is 45, the number is?","180","225","200","250",1],
+["ntpc","Find the next: 2, 6, 12, 20, 30, ?","40","42","44","38",1],
+["ssc","Article 21 of the Indian Constitution deals with?","Equality","Protection of life & personal liberty","Freedom of speech","Right to education",1],
+["ssc","Synonym of 'Abundant':","Scarce","Plentiful","Rare","Meagre",1],
+["ssc","A sells at 20% profit for ₹600. Cost price?","₹480","₹500","₹520","₹450",1],
+["psc","Who presides over the Rajya Sabha?","Prime Minister","Speaker","Vice-President","President",2],
+["psc","Which Five-Year Plan was based on the Mahalanobis model?","1st","2nd","3rd","4th",1],
+["ssc","Which gas is most abundant in Earth's atmosphere?","Oxygen","Nitrogen","Argon","CO2",1],
+["ntpc","Chemical symbol of Sodium is?","S","So","Na","N",2]];
+var S={tab:"home",ex:"ntpc",qi:0,sc:0,done:false,mon:4,hrs:4,hist:[]};
+try{var h=localStorage.getItem("eg_hist");if(h)S.hist=JSON.parse(h)||[]}catch(e){}
+var TABS=[["home","🏠","Home"],["plan","📅","Plan"],["quiz","📝","Quiz"],["ai","🤖","AI"],["tips","💎","Tips"],["me","👤","Profile"]];
+function $(x){return document.getElementById(x)}
+function chips(){return '<div class="row">'+Object.keys(EX).map(function(k){return '<button class="chip'+(S.ex==k?' on':'')+'" onclick="S.ex=\''+k+'\';S.qi=0;S.sc=0;S.done=false;S.gq=null;S.gs=null;R()">'+EX[k].n+'</button>'}).join("")+'</div>'}
+function home(){var e=EX[S.ex],t=e.sub.reduce(function(a,b){return a+b[1]},0);
+return chips()+'<div class="card"><h3>'+e.n+'</h3><div class="mu">'+e.pat+'</div><p class="mu"><b>Stages:</b> '+e.stage+'</p></div>'+
+'<div class="card"><h3>Syllabus &amp; weightage</h3>'+e.sub.map(function(s){var p=Math.round(s[1]/t*100);return '<div><b>'+s[0]+'</b> <span class="mu">'+p+'%</span><div class="bar"><i style="width:'+p+'%"></i></div><ul class="mu">'+e.topics[s[0]].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>'}).join("")+'</div>'}
+function plan(){var e=EX[S.ex],t=e.sub.reduce(function(a,b){return a+b[1]},0),tot=S.mon*30*S.hrs,
+rev=Math.round(S.mon*30*0.2),learn=S.mon*30-rev,ph=[["Phase 1 · Learn basics",0.5],["Phase 2 · Practice & sectionals",0.3],["Phase 3 · Mock tests & revision",0.2]],d=0;
+return chips()+'<div class="card"><h3>Your study plan</h3><label>Months left: <b>'+S.mon+'</b></label><input type="range" min="1" max="12" value="'+S.mon+'" oninput="S.mon=+this.value;R()"><label>Hours per day: <b>'+S.hrs+'</b></label><input type="range" min="1" max="10" value="'+S.hrs+'" oninput="S.hrs=+this.value;R()"></div>'+
+'<div class="card"><h3>Hours by subject <span class="mu">(total '+tot+' h)</span></h3>'+e.sub.map(function(s){var h=Math.round(tot*s[1]/t);return '<div>'+s[0]+' — <b>'+h+' h</b> (~'+(h/(S.mon*4.3)).toFixed(1)+' h/week)</div>'}).join("")+'</div>'+
+'<div class="card"><h3>Timeline</h3>'+ph.map(function(p){var n=Math.max(1,Math.round(S.mon*30*p[1]));var r='<li><b>'+p[0]+'</b>: Day '+(d+1)+' – '+(d+n)+'</li>';d+=n;return r}).join("")+'<p class="mu">Keep Sunday for a full mock + analysis. Daily: 30 min current affairs + 30 min revision of yesterday.</p></div>'}
+function getL(){if(S.gq&&S.gq.length)return S.gq;var L=Q.filter(function(q){return q[0]==S.ex});return L.length?L:Q}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function sel(k,o,c){return '<select style="flex:1;min-width:90px" onchange="S.'+k+'=this.value">'+o.map(function(x){return '<option'+(x==c?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'</select>'}
+function genCard(){var e=EX[S.ex];return '<div class="card"><h3>⚡ AI Quiz</h3><div class="mu">Fresh previous-year-style questions, made instantly.</div><div class="row" style="margin-top:8px">'+sel("gs",["All subjects"].concat(e.sub.map(function(s){return s[0]})),S.gs||"All subjects")+sel("gn",["5","10","15","20","30","50","75","100"],S.gn||"10")+sel("gl",["English","বাংলা","हिन्दी"],S.gl||"English")+'</div><button class="btn" id="gb" onclick="gen()">'+(S.busy?'Generating...':'⚡ Generate quiz')+'</button><div class="mu" id="gm" style="margin-top:6px">'+esc(S.gmsg||"")+'</div></div>'}
+function quiz(){var s=quiz0(),i=s.indexOf("</div>")+6;return s.slice(0,i)+genCard()+s.slice(i)}
+async function gen(){if(S.busy)return;var sm=null;try{sm=await getSample()}catch(e){}
+if(!sm){S.gmsg="AI is not available here. Open this page in Claude.";R();return}
+var e=EX[S.ex],su=S.gs&&S.gs!="All subjects"?S.gs:e.sub.map(function(s){return s[0]}).join(", "),n=+(S.gn||10),lg=S.gl||"English";
+S.busy=true;S.gmsg="Making "+n+" questions...";R();
+var ST={ntpc:'RRB NTPC (CBT-1 and CBT-2). Maths: percentage, profit-loss, SI/CI, ratio, time-work, speed-time-distance, average, mixture, number system, mensuration, with real numeric calculation. Reasoning: number and letter series, coding-decoding, analogy, odd-one-out, blood relation, direction, ranking, syllogism, calendar, clock. General Awareness: Indian polity, modern and medieval history, geography, NCERT-level science, economy basics, Indian Railways, static GK, important days, awards.',ssc:'SSC CGL / CHSL Tier-1. Quant: arithmetic, algebra, geometry (triangles, circles), trigonometry, mensuration, data interpretation. Reasoning: verbal and non-verbal. English: error spotting, fill in the blanks, synonyms, antonyms, idioms, one-word substitution, spelling, cloze. General Awareness: static GK, polity, history, geography, science, economy, important days, awards.',psc:'State PSC prelims General Studies. History and culture, Polity (articles, amendments, constitutional bodies, Panchayati Raj), Geography, Economy, Environment and ecology, Science and tech. Use the real PSC/UPSC style: Consider the following statements, Which of these is/are correct; match the following; how many of the above are correct.'};
+var mp=function(c,k,t){return 'Act as a senior paper-setter for '+e.n+'. Write '+c+' MCQs exactly like questions asked in real previous-year papers. Exam focus: '+ST[S.ex]+' Subjects to cover: '+su+'. Rules: (1) Difficulty mix about 30% easy, 50% medium, 20% hard, as in the real exam. (2) Phrase each question in real exam style (for example Which of the following..., Find the value of..., statement-based and match-the-following for PSC). (3) Maths and reasoning questions must need a real calculation or logic step solvable in 30-60 seconds; distractors must be the common wrong results. (4) Factual questions must test commonly asked, well-established facts only; no trivial or childish questions, no obscure trivia, no uncertain or recent facts. (5) Spread questions across different sub-topics, no repeats. (6) Four plausible options, never use All of the above. (7) Double-check that the marked answer is correct. (8) Language: '+lg+' (keep numbers, formulas and standard terms clear). Return ONLY a JSON array of '+c+' objects: {"q":string,"o":[4 strings],"a":correct option index 0-3,"x":short explanation with the method or shortcut}. This is batch '+k+' of '+t+': pick different sub-topics from the other batches.';};
+var out=[],seen={},msg="",first=true,tb=Math.ceil(n/20);for(var k=1;k<=tb;k++){var c=Math.min(20,n-out.length);try{var r=await sm.json(mp(c,k,tb),{cache:false,modelTier:"complex"});var b=(Array.isArray(r)?r:[]).filter(function(x){return x&&x.q&&Array.isArray(x.o)&&x.o.length==4&&x.a>=0&&x.a<4}).map(function(x){return [S.ex,esc(x.q),esc(x.o[0]),esc(x.o[1]),esc(x.o[2]),esc(x.o[3]),+x.a,esc(x.x||"")]});
+b=b.filter(function(x){if(seen[x[1]])return false;seen[x[1]]=1;return true}).slice(0,c);if(!b.length)throw 0;out=out.concat(b);var pg="Made "+out.length+" of "+n+" questions...";if(first){S.gq=out;S.qi=0;S.sc=0;S.done=false;S.gmsg=pg;first=false;R()}else{S.gq=out;var g=$("gm");if(g)g.textContent=pg}}catch(err){msg=err&&err.code=="rate_limited"?"Too many requests. Wait a moment.":"Could not make the quiz. Try again.";break}}
+S.gmsg=out.length?"Ready! "+out.length+" questions."+(out.length<n?" ("+msg+")":""):msg;S.busy=false;
+if(!out.length){R();return}
+var g2=$("gm");if(g2)g2.textContent=S.gmsg;var gb=$("gb");if(gb)gb.textContent="⚡ Generate quiz"}
+function quiz0(){var L=getL();
+if(S.done){var pc=Math.round(S.sc/L.length*100);return chips()+'<div class="card"><h3>Score: '+S.sc+'/'+L.length+' ('+pc+'%)</h3><p class="mu">'+(pc>=75?'Great! Move to full-length mocks.':pc>=50?'Good start. Revise weak topics.':'Focus on basics, then retry.')+'</p><button class="btn" onclick="S.qi=0;S.sc=0;S.done=false;R()">Retry</button></div>'+
+(S.hist.length?'<div class="card"><h3>Recent attempts</h3>'+S.hist.slice(-5).reverse().map(function(h){return '<div class="mu">'+h.e+': '+h.s+'%</div>'}).join("")+'</div>':'')}
+var q=L[S.qi];return chips()+'<div class="card"><div class="mu">Question '+(S.qi+1)+' of '+L.length+'</div><h3>'+q[1]+'</h3>'+[2,3,4,5].map(function(i){return '<button class="opt" id="o'+(i-2)+'" onclick="pick('+(i-2)+')">'+q[i]+'</button>'}).join("")+'<div id="fb"></div></div>'}
+function pick(i){var L=getL();var q=L[S.qi],c=q[6];
+if($("fb").innerHTML)return;if(i==c)S.sc++;$("o"+c).classList.add("ok");if(i!=c)$("o"+i).classList.add("bad");
+$("fb").innerHTML=(q[7]?'<div class="mu" style="margin-top:8px">💡 '+q[7]+'</div>':'')+'<button class="btn" onclick="nx('+L.length+')">'+(S.qi+1>=L.length?'See score':'Next')+'</button>'}
+function nx(n){S.qi++;if(S.qi>=n){S.done=true;S.hist.push({e:EX[S.ex].n,s:Math.round(S.sc/n*100)});try{localStorage.setItem("eg_hist",JSON.stringify(S.hist))}catch(e){}}R()}
+function tips(){var e=EX[S.ex];return chips()+'<div class="card"><h3>'+e.n+' · Smart tips</h3><ul>'+e.tips.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div><div class="card"><h3>Daily routine</h3><ul><li>Morning: hardest subject (Maths/Polity)</li><li>Afternoon: reasoning/English practice</li><li>Evening: current affairs + revision</li><li>Night: 20 MCQs and error log</li></ul></div><div class="card mu">Always confirm dates, vacancies and pattern on the official site (rrbcdg.gov.in, ssc.gov.in, your state PSC).</div>'}
+S.chat=[];S.busy=false;
+function ai(){var e=EX[S.ex];return chips()+'<div class="card"><h3>🤖 AI Guide</h3><div class="mu">Ask anything about '+e.n+' — Bengali, Hindi or English.</div><div id="msgs"></div><div class="row" style="margin-top:8px">'+["Make a 3 month plan","I am weak in Maths, what to do?","Best books and resources?","Current affairs routine"].map(function(x){return '<button class="chip" onclick="ask(this.textContent)">'+x+'</button>'}).join("")+'</div><textarea id="qi" rows="2" placeholder="Type your question..."></textarea><button class="btn" onclick="ask($(\'qi\').value)">Send</button></div>'}
+function mk(m){var d=document.createElement("div");d.className="msg "+m.r;d.textContent=m.t;$("msgs").appendChild(d);return d}
+function fill(){S.chat.forEach(mk)}
+async function ask(t){t=(t||"").trim();if(!t||S.busy)return;var sm=null;try{sm=await getSample()}catch(e){}
+if(!sm){mk({r:"a",t:"AI Guide is not available here right now. Please open this page in Claude."});return}
+S.busy=true;$("qi").value="";var e=EX[S.ex],hist=S.chat.slice(-6).map(function(m){return (m.r=="u"?"Student: ":"Guide: ")+m.t}).join("\n");
+var um={r:"u",t:t},am={r:"a",t:"Thinking..."};S.chat.push(um);mk(um);var el=mk(am);S.chat.push(am);
+var p="You are an expert Indian competitive-exam mentor for "+e.n+" ("+e.pat+"). Syllabus subjects: "+e.sub.map(function(s){return s[0]}).join(", ")+". Reply in the same language the student writes in (Bengali, Hindi or English), simple and practical, under 180 words, plain text without markdown tables. Do not invent exam dates or vacancy numbers; tell the student to check official sites for those.\n\nStudent profile: "+pfs()+"\n\nConversation so far:\n"+hist+"\n\nStudent: "+t;
+try{var r=await sm(p,{cache:false,onText:function(x){am.t=x.text;el.textContent=x.text}});am.t=r.text;el.textContent=r.text}catch(err){var m=err&&err.code=="rate_limited"?"Too many requests. Wait a moment and try again.":"Could not get an answer. Please try again.";am.t=m;el.textContent=m}
+S.busy=false}
+var API_URL="https://YOUR-WORKER.workers.dev";
+async function getSample(){
+ var f=async function(prompt){
+  var r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt})});
+  if(r.status==429)throw {code:"rate_limited"};
+  if(!r.ok)throw {code:"error"};
+  return await r.json();
+ };
+ var sm=async function(p){return await f(p)};
+ sm.json=async function(p){var t=(await f(p)).text.replace(/```json|```/g,"").trim();return JSON.parse(t)};
+ return sm;
+}
+var PF=[["name","Full name","text","Your name"],["target","Target post / exam name","text","e.g. RRB NTPC Graduate Level"],["state","State","text","e.g. West Bengal"],["date","Exam date","date",""],["qual","Qualification","text","e.g. B.A. / 12th pass"],["weak","Weak subjects","text","e.g. Maths, English"],["strong","Strong subjects","text","e.g. History, GK"],["goal","Goal / notes","area","Why this exam, target score, anything"]];
+function mx(x){return x.indexOf("NTPC")>-1?"ntpc":x.indexOf("SSC")>-1?"ssc":x.indexOf("PSC")>-1?"psc":null}
+try{S.pf=JSON.parse(localStorage.getItem("eg_pf"))||{}}catch(e){S.pf={}}
+if(S.pf.hours)S.hrs=+S.pf.hours;if(S.pf.exam&&mx(S.pf.exam))S.ex=mx(S.pf.exam);
+function pfs(){var p=S.pf,o=[];PF.forEach(function(f){if(p[f[0]])o.push(f[1]+": "+p[f[0]])});if(p.hours)o.push("Daily study hours: "+p.hours);if(p.exam)o.push("Exam: "+p.exam);return o.join("; ")||"not provided"}
+function prof(){var p=S.pf;return '<div class="card"><div class="av">'+esc((p.name||"?").charAt(0).toUpperCase())+'</div><h3 style="text-align:center;margin-top:8px">'+esc(p.name||"Your profile")+'</h3><div class="mu" style="text-align:center">Saved only on this device and browser.</div></div><div class="card"><label>Exam</label>'+sel("pe",["RRB NTPC","SSC CGL / CHSL","State PSC","Other"],p.exam||"RRB NTPC")+'<label>Study hours per day</label>'+sel("ph",["1","2","3","4","5","6","7","8","9","10"],p.hours||"4")+PF.map(function(f){var v=esc(p[f[0]]||"");return '<label>'+f[1]+'</label>'+(f[2]=="area"?'<textarea id="pf_'+f[0]+'" rows="3" placeholder="'+f[3]+'">'+v+'</textarea>':'<input class="t" id="pf_'+f[0]+'" type="'+f[2]+'" placeholder="'+f[3]+'" value="'+v+'">')}).join("")+'<button class="btn" onclick="savePf()">Save profile</button><div class="mu" id="pmsg" style="margin-top:6px"></div><button class="chip" style="margin-top:10px" onclick="clearPf()">Clear my details</button></div>'}
+function savePf(){var p={};PF.forEach(function(f){p[f[0]]=$("pf_"+f[0]).value.trim()});p.exam=S.pe||S.pf.exam||"RRB NTPC";p.hours=S.ph||S.pf.hours||"4";S.pf=p;S.pe=S.ph=null;S.hrs=+p.hours;if(mx(p.exam)&&mx(p.exam)!=S.ex){S.ex=mx(p.exam);S.gq=null;S.gs=null}
+try{localStorage.setItem("eg_pf",JSON.stringify(p))}catch(e){}R();$("pmsg").textContent="Saved ✓"}
+function clearPf(){S.pf={};try{localStorage.removeItem("eg_pf")}catch(e){}R()}
+function home2(){var p=S.pf,n=p.date?Math.ceil((new Date(p.date)-new Date())/864e5):null,h=S.hist,avg=h.length?Math.round(h.reduce(function(a,b){return a+b.s},0)/h.length):0;
+return '<div class="hero"><div class="mu2">Welcome back</div><h2>'+esc(p.name||"Aspirant")+' 👋</h2><div class="mu2">'+esc(p.target||p.exam||"Set your target in Profile")+'</div>'+(n!==null&&!isNaN(n)?'<div class="cd"><b>'+Math.max(n,0)+'</b> days to exam</div>':'<button class="gb" onclick="S.tab=\'me\';R()">Add exam date →</button>')+'</div><div class="stats"><div><b>'+h.length+'</b>Quizzes</div><div><b>'+avg+'%</b>Avg score</div><div><b>'+(p.hours||S.hrs)+'h</b>Daily goal</div></div>'+(p.weak?'<div class="card gold"><h3>🎯 Today focus</h3>Give your first study hour to <b>'+esc(p.weak)+'</b>, then 20 questions from it.</div>':'')+home()}
+function tips2(){var e=EX[S.ex],w=S.pf.weak;var L=function(a){return a.map(function(x,i){return '<div class="tp"><span class="num">'+(i+1)+'</span><div>'+x+'</div></div>'}).join("")};
+return chips()+'<div class="hero"><div class="mu2">Premium strategy</div><h2>'+e.n+' Toppers Playbook</h2></div><div class="card gold"><h3>👑 Exam strategy</h3>'+L(e.tips)+'</div>'+(w?'<div class="card"><h3>🎯 Fix your weak areas</h3>For <b>'+esc(w)+'</b>: learn concepts 3 days, then 30 timed questions daily, and log every mistake.</div>':'')+'<div class="card"><h3>🧠 Techniques that work</h3>'+L(["<b>Pomodoro 50/10</b> — 50 min focus, 10 min break","<b>3-Revision rule</b> — revise on day 1, 7 and 30","<b>Error log</b> — write each mistake with the right method","<b>Mock then analyse</b> — spend as long on analysis as on the test"])+'</div><div class="card"><h3>⏰ Ideal day</h3>'+L(["Morning: toughest subject (Maths / Polity)","Afternoon: reasoning or English practice","Evening: current affairs + revision","Night: 20 MCQs + error log, sleep 7 hours"])+'</div><div class="card"><h3>✅ Exam day checklist</h3>'+L(["Admit card, photo ID, pen, 2 photos","Reach the centre 60 minutes early","Attempt your strongest section first","Skip any question that takes over 1 minute"])+'</div>'}
+function R(){$("app").innerHTML={home:home2,plan:plan,quiz:quiz,ai:ai,tips:tips2,me:prof}[S.tab]();if(S.tab=="ai")fill();
+$("nav").innerHTML=TABS.map(function(t){return '<button class="'+(S.tab==t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';R()"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("");window.scrollTo(0,0)}
+R();
+</script></body></html>
